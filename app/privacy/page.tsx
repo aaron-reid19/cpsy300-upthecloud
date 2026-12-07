@@ -1,123 +1,53 @@
+// CPSY 300 Team Project, Phase 3 — GIVEN TEMPLATE. YOUR TEAM COMPLETES IT.
+// Replace EVERY [square-bracket] part with your own words, then delete the yellow box at the top.
+// The brief (step 10) says what each part must say, and the report explains which law applies.
 import Link from "next/link";
+
+export const metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 space-y-8 bg-white p-6 text-black">
-      <header className="space-y-3">
-        <Link className="text-sm underline" href="/">← Dashboard</Link>
-        <h1 className="text-3xl font-bold">Privacy notice</h1>
-        <p className="text-zinc-600">
-          This notice explains how Up in the Clouds handles information in the CPSY 300 Phase 3 recipe app.
-        </p>
-      </header>
+    <main className="mx-auto w-full max-w-2xl flex-1 space-y-5 p-6 text-zinc-900">
+      <Link className="text-sm underline" href="/">← Dashboard</Link>
+      <h1 className="text-3xl font-bold">Privacy</h1>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Who we are and which laws apply</h2>
-        <p>
-          The app is operated by the Up in the Clouds team: Aaron Reid, Amal Musse, Ryan Burns, and Gregory Shultz.
-        </p>
-        <p>
-          Alberta&apos;s Personal Information Protection Act (PIPA) applies if the team operates as a small business in Alberta.
-          The federal Personal Information Protection and Electronic Documents Act (PIPEDA) applies when information crosses
-          provincial or national borders.
-        </p>
+      <p className="rounded border border-amber-300 bg-amber-50 p-3 text-sm">
+        [DELETE THIS BOX when every square-bracket part below is replaced.]
+      </p>
+
+      <p>
+        This site is run by [team name] ([member names]) as a student project at SAIT. Run as a business in Alberta, it would be subject to
+        Alberta&apos;s Personal Information Protection Act (PIPA) and Canada&apos;s PIPEDA [— say in one sentence why each one applies].
+      </p>
+
+      <section className="space-y-1">
+        <h2 className="text-xl font-semibold">What we collect</h2>
+        <p>[List every piece of personal information the site keeps when someone signs in and sends a review — in the database, in the logs, and in the visitor&apos;s browser (the sign-in cookie): be exact.]</p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">What we collect and why</h2>
-        <div className="overflow-x-auto rounded-lg border border-zinc-200">
-          <table className="w-full min-w-[42rem] text-left text-sm">
-            <thead className="border-b border-zinc-200 bg-zinc-50">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-semibold">Information</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Purpose</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-100">
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">GitHub name</th>
-                <td className="px-4 py-3">To identify the reviewer, associate the review with the signed-in account, and show the reviewer&apos;s name on the public dashboard.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">Rating</th>
-                <td className="px-4 py-3">To record the reviewer&apos;s assessment of a recipe and display that assessment publicly on the dashboard.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">Comment</th>
-                <td className="px-4 py-3">To capture the reviewer&apos;s written feedback, display it publicly on the dashboard, and analyze it for sentiment and key phrases.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">Recipe</th>
-                <td className="px-4 py-3">To connect the rating and comment to the recipe being reviewed and show which recipe received the review.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">Submission time</th>
-                <td className="px-4 py-3">To record when the review was submitted, support processing and ordering, and help investigate issues.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">Sentiment and key phrases</th>
-                <td className="px-4 py-3">To summarize the comment for recipe insights and display the resulting analysis publicly on the dashboard.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">GitHub sign-in cookie</th>
-                <td className="px-4 py-3">To maintain the sign-in session and recognize the authenticated reviewer while they use the app.</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-3 font-medium">GitHub name in Application Insights logs</th>
-                <td className="px-4 py-3">To monitor the app, diagnose errors, protect its operation, and audit review processing.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <section className="space-y-1">
+        <h2 className="text-xl font-semibold">Why we collect it</h2>
+        <p>[One purpose for each item above. Collect nothing you do not need.]</p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Public display and service providers</h2>
-        <p>
-          The dashboard displays the reviewer&apos;s name, rating, comment, sentiment, and key phrases publicly. Reviews are
-          sent to Microsoft Azure AI Language for sentiment and key-phrase analysis. The app uses the West US Azure region.
-        </p>
-        <p>
-          GitHub, a US company, handles sign-in. Because GitHub and the Azure resources are outside Canada, data may leave
-          Canada when the app uses these services.
-        </p>
+      <section className="space-y-1">
+        <h2 className="text-xl font-semibold">Who sees it, and where it is stored</h2>
+        <p>[What visitors can see on the dashboard · the Azure region of your Cosmos DB account · that each comment is sent to Azure AI Language (Microsoft) to work out its mood · whether any of it leaves Canada · where the logs are kept (Application Insights → Overview → Workspace).]</p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Retention</h2>
-        <p>
-          Reviews are kept until the project is torn down. Application Insights logs containing the GitHub name are retained
-          for 30 days.
-        </p>
+      <section className="space-y-1">
+        <h2 className="text-xl font-semibold">How long we keep it</h2>
+        <p>[Until when — the reviews: for example until the project is torn down; the log lines with the GitHub name: until the log workspace&apos;s retention period ends.]</p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Security</h2>
-        <p>
-          The GitHub client secret is stored in the container app&apos;s secret storage. Azure AI is accessed using managed
-          identity instead of an API key. These controls are intended to keep credentials out of the app&apos;s source code and
-          deployment configuration.
-        </p>
+      <section className="space-y-1">
+        <h2 className="text-xl font-semibold">Your choices</h2>
+        <p>[How someone can see or delete their reviews, and the contact person for privacy questions (a name and a SAIT email).]</p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">If review data were leaked</h2>
-        <p>
-          The team would contain the incident, secure affected accounts and services, preserve and review relevant logs,
-          determine what information was exposed, and fix the cause. We would contact affected users and the appropriate
-          privacy or regulatory authorities when required, document the incident, and take steps to prevent a recurrence.
-        </p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Access, correction, or deletion</h2>
-        <p>
-          You can request access to, correction of, or deletion of your review information by contacting the privacy contact:
-        </p>
-        <address className="not-italic">
-          <div>Aaron Reid</div>
-          <a className="underline" href="mailto:aaron.reid@edu.sait.ca">aaron.reid@edu.sait.ca</a>
-        </address>
+      <section className="space-y-1">
+        <h2 className="text-xl font-semibold">If something goes wrong</h2>
+        <p>[What your team would do if review data leaked: who you would tell, and when.]</p>
       </section>
     </main>
   );
